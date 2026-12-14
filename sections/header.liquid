@@ -1,0 +1,52 @@
+<header class="header">
+  <div class="container header__inner">
+
+    <a href="{{ routes.root_url }}" class="header__logo">
+      {{ shop.name }}
+    </a>
+
+    <nav class="header__nav" aria-label="{{ 'header.navigation' | t }}">
+      {% if section.settings.menu != blank %}
+        <ul class="header__menu">
+          {% for link in section.settings.menu.links %}
+            <li class="header__menu-item">
+              <a
+                href="{{ link.url }}"
+                class="header__menu-link"
+                {% if link.current %}aria-current="page"{% endif %}
+              >
+                {{ link.title }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </nav>
+
+    <a
+      href="{{ routes.cart_url }}"
+      class="header__cart"
+      aria-label="{{ 'header.cart' | t }}: {{ cart.item_count }}"
+    >
+      {{ 'general.cart' | t }}
+      <span class="header__cart-count">
+        {{ cart.item_count }}
+      </span>
+    </a>
+
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

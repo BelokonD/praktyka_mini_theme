@@ -1,0 +1,19 @@
+
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "general": {
+    "cart": "Cart",
+    "search": "Search",
+    "continue_shopping": "Continue shopping"
+  },
+  "header": {
+    "navigation": "Main navigation",
+    "cart": "Shopping cart"
+  },
+  "footer": {
+    "navigation": "Footer navigation",
+    "copyright": "All rights reserved."
+  }
+}

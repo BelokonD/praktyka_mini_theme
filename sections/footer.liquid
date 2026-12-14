@@ -1,0 +1,39 @@
+<footer class="footer">
+  <div class="container footer__inner">
+
+    <nav class="footer__nav" aria-label="{{ 'footer.navigation' | t }}">
+      {% if section.settings.menu != blank %}
+        <ul class="footer__menu">
+          {% for link in section.settings.menu.links %}
+            <li>
+              <a href="{{ link.url }}" class="footer__link">
+                {{ link.title }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </nav>
+
+    <p class="footer__copyright">
+      &copy; {{ 'now' | date: '%Y' }}
+      {{ shop.name }}.
+      {{ 'footer.copyright' | t }}
+    </p>
+
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Footer menu",
+      "default": "footer"
+    }
+  ]
+}
+{% endschema %}

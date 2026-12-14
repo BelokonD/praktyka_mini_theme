@@ -1,0 +1,131 @@
+<section class="featured-collection">
+  <div class="container">
+
+    <div class="featured-collection__header">
+      {% if section.settings.heading != blank %}
+        <h2 class="featured-collection__heading">
+          {{ section.settings.heading | escape }}
+        </h2>
+      {% endif %}
+
+      {% if section.settings.description != blank %}
+        <p class="featured-collection__description">
+          {{ section.settings.description | escape }}
+        </p>
+      {% endif %}
+    </div>
+
+    {% assign featured_collection = section.settings.collection %}
+
+    {% if featured_collection != blank and featured_collection.products.size > 0 %}
+      <div class="featured-collection__grid">
+        {% for product in featured_collection.products limit: section.settings.products_to_show %}
+          <article class="product-card">
+            <a
+              href="{{ product.url }}"
+              class="product-card__link"
+              aria-label="{{ product.title | escape }}"
+            >
+              {% if product.featured_image != blank %}
+                {{
+                  product.featured_image
+                  | image_url: width: 600
+                  | image_tag:
+                    widths: '200, 300, 400, 600',
+                    sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+                    loading: 'lazy',
+                    class: 'product-card__image'
+                }}
+              {% endif %}
+
+              <h3 class="product-card__title">
+                {{ product.title | escape }}
+              </h3>
+            </a>
+
+            <div class="product-card__price">
+              {% if product.compare_at_price > product.price %}
+                <span class="product-card__price--sale">
+                  {{ product.price | money }}
+                </span>
+                <s class="product-card__price--compare">
+                  {{ product.compare_at_price | money }}
+                </s>
+              {% else %}
+                <span>{{ product.price | money }}</span>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      {% if section.settings.show_view_all %}
+        <div class="featured-collection__footer">
+          <a
+            href="{{ featured_collection.url }}"
+            class="featured-collection__button"
+          >
+            {{ section.settings.button_label | escape }}
+          </a>
+        </div>
+      {% endif %}
+
+    {% else %}
+      <p class="featured-collection__empty">
+        Select a collection in the theme editor to display products.
+      </p>
+    {% endif %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our coffee selection"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Discover our carefully selected specialty coffee."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show view all button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "View all products"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection"
+    }
+  ]
+}
+{% endschema %}

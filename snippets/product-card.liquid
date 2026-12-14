@@ -1,0 +1,67 @@
+{% comment %}
+  Product card
+  Required parameter: product
+{% endcomment %}
+
+{% if product != blank %}
+  <article class="product-card">
+
+    <a
+      href="{{ product.url }}"
+      class="product-card__link"
+      aria-label="{{ product.title | escape }}"
+    >
+      <div class="product-card__media">
+
+        {% if product.featured_image != blank %}
+          {% assign image_alt = product.featured_image.alt | default: product.title %}
+
+          {{
+            product.featured_image
+            | image_url: width: 600
+            | image_tag:
+              widths: '200, 300, 400, 600',
+              sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+              loading: 'lazy',
+              alt: image_alt,
+              class: 'product-card__image'
+          }}
+        {% else %}
+          {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder' }}
+        {% endif %}
+
+        {% unless product.available %}
+          <span class="product-card__badge">
+            Sold out
+          </span>
+        {% elsif product.compare_at_price > product.price %}
+          <span class="product-card__badge product-card__badge--sale">
+            Sale
+          </span>
+        {% endunless %}
+
+      </div>
+
+      <h3 class="product-card__title">
+        {{ product.title | escape }}
+      </h3>
+    </a>
+
+    <div class="product-card__price">
+      {% if product.compare_at_price > product.price %}
+        <span class="product-card__price--sale">
+          {{ product.price | money }}
+        </span>
+
+        <s class="product-card__price--compare">
+          {{ product.compare_at_price | money }}
+        </s>
+      {% else %}
+        <span>
+          {{ product.price | money }}
+        </span>
+      {% endif %}
+    </div>
+
+  </article>
+{% endif %}

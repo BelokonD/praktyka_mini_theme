@@ -20,42 +20,7 @@
     {% if featured_collection != blank and featured_collection.products.size > 0 %}
       <div class="featured-collection__grid">
         {% for product in featured_collection.products limit: section.settings.products_to_show %}
-          <article class="product-card">
-            <a
-              href="{{ product.url }}"
-              class="product-card__link"
-              aria-label="{{ product.title | escape }}"
-            >
-              {% if product.featured_image != blank %}
-                {{
-                  product.featured_image
-                  | image_url: width: 600
-                  | image_tag:
-                    widths: '200, 300, 400, 600',
-                    sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
-                    loading: 'lazy',
-                    class: 'product-card__image'
-                }}
-              {% endif %}
-
-              <h3 class="product-card__title">
-                {{ product.title | escape }}
-              </h3>
-            </a>
-
-            <div class="product-card__price">
-              {% if product.compare_at_price > product.price %}
-                <span class="product-card__price--sale">
-                  {{ product.price | money }}
-                </span>
-                <s class="product-card__price--compare">
-                  {{ product.compare_at_price | money }}
-                </s>
-              {% else %}
-                <span>{{ product.price | money }}</span>
-              {% endif %}
-            </div>
-          </article>
+          {% render 'product-card', product: product %}
         {% endfor %}
       </div>
 

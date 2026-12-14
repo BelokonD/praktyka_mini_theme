@@ -208,3 +208,79 @@ button {
     align-items: center;
   }
 }
+
+.hero {
+  padding: 48px 0;
+  background-color: #f5f0e8;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero__content {
+  max-width: 560px;
+}
+
+.hero__eyebrow {
+  margin: 0 0 16px;
+  color: #98613f;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero__heading {
+  margin: 0 0 20px;
+  color: #30251f;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.1;
+}
+
+.hero__text {
+  margin-bottom: 28px;
+  color: #62564f;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.hero__button {
+  display: inline-block;
+  padding: 15px 28px;
+  background-color: #8b5235;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.hero__button:hover {
+  background-color: #683c27;
+}
+
+.hero__button:focus-visible {
+  outline: 3px solid #30251f;
+  outline-offset: 4px;
+}
+
+.hero__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+@media screen and (min-width: 750px) {
+  .hero {
+    padding: 80px 0;
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+}

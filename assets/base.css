@@ -456,3 +456,35 @@ button {
 .product-card__price--compare {
   color: #82766f;
 }
+
+.price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #30251f;
+  font-size: 15px;
+}
+
+.price__regular {
+  font-weight: 600;
+}
+
+.price__sale {
+  color: #8b5235;
+  font-weight: 700;
+}
+
+.price__compare {
+  color: #82766f;
+  font-size: 14px;
+}
+
+.price__badge {
+  padding: 3px 7px;
+  border-radius: 3px;
+  background-color: #8b5235;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}

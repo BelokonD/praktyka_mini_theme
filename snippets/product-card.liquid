@@ -47,21 +47,7 @@
       </h3>
     </a>
 
-    <div class="product-card__price">
-      {% if product.compare_at_price > product.price %}
-        <span class="product-card__price--sale">
-          {{ product.price | money }}
-        </span>
-
-        <s class="product-card__price--compare">
-          {{ product.compare_at_price | money }}
-        </s>
-      {% else %}
-        <span>
-          {{ product.price | money }}
-        </span>
-      {% endif %}
-    </div>
+    {% render 'price', product: product %}
 
   </article>
 {% endif %}

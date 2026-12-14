@@ -1,0 +1,26 @@
+{% comment %}
+  Price snippet
+  Required parameter: product
+{% endcomment %}
+
+{% if product != blank %}
+  <div class="price">
+    {% if product.compare_at_price > product.price %}
+      <span class="price__sale">
+        {{ product.price | money }}
+      </span>
+
+      <s class="price__compare">
+        {{ product.compare_at_price | money }}
+      </s>
+
+      <span class="price__badge">
+        Sale
+      </span>
+    {% else %}
+      <span class="price__regular">
+        {{ product.price | money }}
+      </span>
+    {% endif %}
+  </div>
+{% endif %}

@@ -488,3 +488,126 @@ button {
   font-size: 11px;
   font-weight: 600;
 }
+
+.main-product {
+  padding: 48px 0;
+  background-color: #fff;
+}
+
+.main-product__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.main-product__media {
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #f5f0e8;
+}
+
+.main-product__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.main-product__placeholder {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.main-product__info {
+  color: #30251f;
+}
+
+.main-product__vendor {
+  margin-bottom: 10px;
+  color: #82766f;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.main-product__title {
+  margin: 0 0 18px;
+  font-size: clamp(26px, 4vw, 38px);
+}
+
+.main-product__price {
+  margin-bottom: 24px;
+  font-size: 20px;
+}
+
+.main-product__description {
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+
+.main-product__form {
+  display: grid;
+  gap: 18px;
+}
+
+.main-product__field {
+  display: grid;
+  gap: 8px;
+}
+
+.main-product__field label {
+  font-weight: 600;
+}
+
+.main-product__select,
+.main-product__quantity {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #cfc5bd;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #30251f;
+  font: inherit;
+}
+
+.main-product__button {
+  min-height: 50px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 4px;
+  background-color: #625044;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.main-product__button:hover:not(:disabled) {
+  background-color: #46372e;
+}
+
+.main-product__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.main-product__button:focus-visible,
+.main-product__select:focus-visible,
+.main-product__quantity:focus-visible {
+  outline: 3px solid #a66a42;
+  outline-offset: 3px;
+}
+
+@media screen and (min-width: 750px) {
+  .main-product {
+    padding: 64px 0;
+  }
+
+  .main-product__layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 56px;
+  }
+}

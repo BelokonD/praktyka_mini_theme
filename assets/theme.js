@@ -157,70 +157,71 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
     document.addEventListener('submit', async (event) => {
-        const form = event.target;
+  const form = event.target;
 
-        if (!form.matches('.main-cart__form')) return;
+  if (!form.matches('.main-cart__form')) return;
 
-        if (event.submitter?.name === 'checkout') return;
+  // Do not intercept checkout.
+  if (event.submitter?.name === 'checkout') return;
 
-        event.preventDefault();
+  event.preventDefault();
 
-        const updates = {};
+  const updates = Array.from(
+    form.querySelectorAll('input[name="updates[]"]')
+  ).map((input) => {
+    const quantity = Number.parseInt(input.value, 10);
 
-    form.querySelectorAll('[data-cart-key]').forEach((input) => {
-        const key = input.dataset.cartKey;
-        const quantity = Number.parseInt(input.value, 10);
+    return Number.isNaN(quantity) ? 0 : Math.max(0, quantity);
+  });
 
-        if (key) {
-            updates[key] = Number.isNaN(quantity)
-            ? 0
-            : Math.max(0, quantity);
-        }
-    });
+  const button = form.querySelector('[name="update"]');
 
-    const button = form.querySelector('[name="update"]');
+  if (button) {
+    button.disabled = true;
+    button.textContent = 'Updating...';
+  }
 
-    if (button) {
-        button.disabled = true;
-        button.textContent = 'Updating...';
+  try {
+    const response = await fetch(
+      `${window.Shopify?.routes?.root || '/'}cart/update.js`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({ updates })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.description || result.message || 'Could not update cart.'
+      );
     }
+
+    document.dispatchEvent(new CustomEvent('cart:updated', {
+      detail: { cart: result }
+    }));
 
     try {
-        const response = await fetch(
-            `${window.Shopify?.routes?.root || '/'}cart/update.js`,
-            {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                Accept: 'application/json'
-                },
-                body: JSON.stringify({ updates })
-            }
-        );
-
-        const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(
-                result.description || result.message || 'Could not update cart.'
-            );
-        }
-
-        await refreshCartSection();
-
-        document.dispatchEvent(new CustomEvent('cart:updated', {
-            detail: { cart: result }
-        }));
-
-    } catch (error) {
-        console.error('Cart update error:', error);
-        alert(error.message);
-
-        if (button) {
-            button.disabled = false;
-            button.textContent = 'Update cart';
-        }
+      await refreshCartSection();
+    } catch (refreshError) {
+      console.error('Cart section refresh error:', refreshError);
     }
+
+  } catch (error) {
+    console.error('Cart update error:', error);
+    alert(error.message);
+
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = 'Update cart';
+    }
+  }
 });
 
 

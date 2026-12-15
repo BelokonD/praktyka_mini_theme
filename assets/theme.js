@@ -38,30 +38,49 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!currentCart) return;
 
-  const response = await fetch(`${root}cart?section_id=main`, {
+  const url = `${root}cart?sections=main`;
+
+  const response = await fetch(url, {
     headers: {
-      Accept: 'text/html'
+      Accept: 'application/json'
     }
   });
 
+  const responseText = await response.text();
+
+  console.log('Cart section request:', {
+    url,
+    status: response.status,
+    statusText: response.statusText,
+    response: responseText
+  });
+
   if (!response.ok) {
-    throw new Error('Could not refresh cart section.');
+    throw new Error(`Could not refresh cart section. HTTP ${response.status}`);
   }
 
-  const html = await response.text();
+  let sections;
 
-  if (!html.trim()) {
-    throw new Error('Cart section HTML is empty.');
+  try {
+    sections = JSON.parse(responseText);
+  } catch (error) {
+    throw new Error('Shopify returned invalid JSON for cart section.');
+  }
+
+  const html = sections.main;
+
+  if (!html) {
+    console.error('Sections response:', sections);
+    throw new Error('Cart section HTML was not returned.');
   }
 
   const parser = new DOMParser();
   const documentFromHTML = parser.parseFromString(html, 'text/html');
-
   const updatedCart = documentFromHTML.querySelector('.main-cart');
 
   if (!updatedCart) {
-    console.error('Updated cart section:', html);
-    throw new Error('The .main-cart element was not found in the response.');
+    console.error('Returned HTML:', html);
+    throw new Error('.main-cart was not found in returned HTML.');
   }
 
   currentCart.replaceWith(updatedCart);

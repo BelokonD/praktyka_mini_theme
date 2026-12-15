@@ -800,3 +800,19 @@ button {
 .cart-status:empty {
   display: none;
 }
+
+.main-cart__remove {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #8b5235;
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.main-cart__remove:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}

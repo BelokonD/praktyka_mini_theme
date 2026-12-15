@@ -156,93 +156,127 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  /**
-   * Update cart quantities
-   */
-  document.addEventListener('submit', async (event) => {
-    const form = event.target;
+    document.addEventListener('submit', async (event) => {
+        const form = event.target;
 
-    if (!form.matches('.main-cart__form')) return;
+        if (!form.matches('.main-cart__form')) return;
 
-    // Allow checkout to work normally.
-    if (event.submitter?.name === 'checkout') return;
+        if (event.submitter?.name === 'checkout') return;
 
-    event.preventDefault();
+        event.preventDefault();
 
-    const quantities = Array.from(
-      form.querySelectorAll('[name="updates[]"]')
-    ).map((input) => {
-      const value = Number.parseInt(input.value, 10);
-      return Number.isNaN(value) || value < 0 ? 0 : value;
+        const updates = {};
+
+    form.querySelectorAll('[data-cart-key]').forEach((input) => {
+        const key = input.dataset.cartKey;
+        const quantity = Number.parseInt(input.value, 10);
+
+        if (key) {
+            updates[key] = Number.isNaN(quantity)
+            ? 0
+            : Math.max(0, quantity);
+        }
     });
 
-    const updateButton = form.querySelector('[name="update"]');
+    const button = form.querySelector('[name="update"]');
 
-    if (updateButton) {
-      updateButton.disabled = true;
-      updateButton.textContent = 'Updating...';
+    if (button) {
+        button.disabled = true;
+        button.textContent = 'Updating...';
     }
 
     try {
-      await cartRequest('update', {
-        updates: quantities
-      });
+        const response = await fetch(
+            `${window.Shopify?.routes?.root || '/'}cart/update.js`,
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                Accept: 'application/json'
+                },
+                body: JSON.stringify({ updates })
+            }
+        );
 
-      await refreshCartSection();
+        const result = await response.json();
 
-      document.dispatchEvent(
-        new CustomEvent('cart:updated')
-      );
+        if (!response.ok) {
+            throw new Error(
+                result.description || result.message || 'Could not update cart.'
+            );
+        }
+
+        await refreshCartSection();
+
+        document.dispatchEvent(new CustomEvent('cart:updated', {
+            detail: { cart: result }
+        }));
 
     } catch (error) {
-      showMessage(form, error.message, true);
+        console.error('Cart update error:', error);
+        alert(error.message);
 
-      if (updateButton) {
-        updateButton.disabled = false;
-        updateButton.textContent = 'Update cart';
-      }
+        if (button) {
+            button.disabled = false;
+            button.textContent = 'Update cart';
+        }
     }
-  });
+});
 
-  /**
-   * Remove product from cart
-   */
-  document.addEventListener('click', async (event) => {
-    const removeButton = event.target.closest('.main-cart__remove');
 
-    if (!removeButton) return;
+document.addEventListener('click', async (event) => {
+    const button = event.target.closest('.main-cart__remove');
+
+    if (!button) return;
 
     event.preventDefault();
 
-    const url = new URL(removeButton.href);
-    const line = Number.parseInt(url.searchParams.get('line'), 10);
+    const key = button.dataset.cartKey;
 
-    if (!line) return;
+    if (!key) {
+        console.error('Cart item key is missing.');
+        return;
+    }
 
-    removeButton.textContent = 'Removing...';
-    removeButton.setAttribute('aria-disabled', 'true');
+    button.disabled = true;
+    button.textContent = 'Removing...';
 
     try {
-      await cartRequest('change', {
-        line,
-        quantity: 0
-      });
+        const response = await fetch(
+        `${window.Shopify?.routes?.root || '/'}cart/change.js`,
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json'
+            },
+            body: JSON.stringify({
+                id: key,
+                quantity: 0
+            })
+        }
+    );
 
-      await refreshCartSection();
+    const result = await response.json();
 
-      document.dispatchEvent(
-        new CustomEvent('cart:updated')
-      );
-
-    } catch (error) {
-      removeButton.textContent = 'Remove';
-      removeButton.removeAttribute('aria-disabled');
-
-      const form = document.querySelector('.main-cart__form');
-
-      if (form) {
-        showMessage(form, error.message, true);
-      }
+    if (!response.ok) {
+        throw new Error(
+            result.description || result.message || 'Could not remove product.'
+        );
     }
-  });
+
+    await refreshCartSection();
+
+    document.dispatchEvent(new CustomEvent('cart:updated', {
+        detail: { cart: result }
+    }));
+
+  } catch (error) {
+        console.error('Cart remove error:', error);
+        alert(error.message);
+
+        button.disabled = false;
+        button.textContent = 'Remove';
+    }
+    });
 });

@@ -58,21 +58,23 @@
                 </label>
 
                 <input
-                  id="Quantity-{{ forloop.index }}"
-                  class="main-cart__quantity"
-                  type="number"
-                  name="updates[]"
-                  value="{{ item.quantity }}"
-                  min="0"
-                  aria-label="Quantity for {{ item.product.title | escape }}"
-                >
+                    id="Quantity-{{ forloop.index }}"
+                    class="main-cart__quantity"
+                    type="number"
+                    name="updates[]"
+                    value="{{ item.quantity }}"
+                    min="0"
+                    data-cart-key="{{ item.key | escape }}"
+                    aria-label="Quantity for {{ item.product.title | escape }}"
+                >  
 
-                <a
-                  href="{{ item.url_to_remove }}"
-                  class="main-cart__remove"
+                <button
+                    type="button"
+                    class="main-cart__remove"
+                    data-cart-key="{{ item.key | escape }}"
                 >
-                  Remove
-                </a>
+                    Remove
+                </button>
 
               </div>
 

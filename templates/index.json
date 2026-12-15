@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -7,6 +16,15 @@
         "heading": "Discover the taste of real coffee",
         "text": "Freshly roasted coffee beans selected for those who appreciate every cup.",
         "button_label": "Explore coffee",
+        "button_link": ""
+      }
+    },
+    "rich_text": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "About Mini Roast",
+        "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed nec feugiat arcu. Duis pretium diam non sodales condimentum. Praesent mattis orci rhoncus, condimentum est sit amet, fringilla ipsum. Sed lacinia ante sed dolor tempus tempus. Donec pulvinar libero eu ipsum euismod vulputate. Donec nec tortor ultricies, tempus leo eget, ultrices magna. Pellentesque erat nisl, vehicula sit amet elementum commodo, sollicitudin non metus. Fusce sodales sapien at purus finibus pretium. Quisque faucibus pellentesque rutrum. Sed et eleifend enim. Sed diam lorem, venenatis id pharetra nec, volutpat malesuada ipsum. Phasellus consequat urna elementum finibus tincidunt. Nulla fermentum lectus augue, in fermentum elit.</p>",
+        "button_label": "",
         "button_link": ""
       }
     },
@@ -32,16 +50,12 @@
         "show_view_all": true,
         "button_label": "View all products"
       }
-    },
-    "rich_text": {
-      "type": "rich-text",
-      "settings": {}
     }
   },
   "order": [
     "hero",
+    "rich_text",
     "featured_collection",
-    "featured_collection_WajEQC",
-    "rich_text"
+    "featured_collection_WajEQC"
   ]
 }

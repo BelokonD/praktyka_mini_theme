@@ -20,7 +20,10 @@
     {% if featured_collection != blank and featured_collection.products.size > 0 %}
       <div class="featured-collection__grid">
         {% for product in featured_collection.products limit: section.settings.products_to_show %}
-          {% render 'product-card', product: product %}
+          {% render 'product-card',
+            product: product,
+            is_first: forloop.first
+          %}
         {% endfor %}
       </div>
 

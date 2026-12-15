@@ -55,6 +55,11 @@
         "unit": "px",
         "label": "Page width",
         "default": 1200
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
       }
     ]
   }

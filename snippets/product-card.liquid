@@ -9,9 +9,16 @@
     <a
       href="{{ product.url }}"
       class="product-card__link"
-      aria-label="{{ product.title | escape }}"
     >
       <div class="product-card__media">
+
+        {% assign image_loading = 'lazy' %}
+        {% assign image_priority = 'auto' %}
+
+        {% if is_first %}
+          {% assign image_loading = 'eager' %}
+          {% assign image_priority = 'high' %}
+        {% endif %}
 
         {% if product.featured_image != blank %}
           {% assign image_alt = product.featured_image.alt | default: product.title %}
@@ -22,7 +29,8 @@
             | image_tag:
               widths: '200, 300, 400, 600',
               sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
-              loading: 'lazy',
+              loading: image_loading,
+              fetchpriority: image_priority,
               alt: image_alt,
               class: 'product-card__image'
           }}

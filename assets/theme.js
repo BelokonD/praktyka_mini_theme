@@ -34,35 +34,38 @@ document.addEventListener('DOMContentLoaded', () => {
    * Refresh cart section using Shopify Section Rendering API
    */
   async function refreshCartSection() {
-    const currentCart = document.querySelector('.main-cart');
+  const currentCart = document.querySelector('.main-cart');
 
-    if (!currentCart) return;
+  if (!currentCart) return;
 
-    const response = await fetch(`${root}cart?sections=main`, {
-      headers: {
-        Accept: 'application/json'
-      }
-    });
-
-    if (!response.ok) {
-      throw new Error('Could not refresh cart.');
+  const response = await fetch(`${root}cart?section_id=main`, {
+    headers: {
+      Accept: 'text/html'
     }
+  });
 
-    const sections = await response.json();
-    const html = sections.main;
-
-    if (!html) {
-      throw new Error('Cart section HTML was not returned.');
-    }
-
-    const parser = new DOMParser();
-    const documentFromHTML = parser.parseFromString(html, 'text/html');
-    const updatedCart = documentFromHTML.querySelector('.main-cart');
-
-    if (updatedCart) {
-      currentCart.replaceWith(updatedCart);
-    }
+  if (!response.ok) {
+    throw new Error('Could not refresh cart section.');
   }
+
+  const html = await response.text();
+
+  if (!html.trim()) {
+    throw new Error('Cart section HTML is empty.');
+  }
+
+  const parser = new DOMParser();
+  const documentFromHTML = parser.parseFromString(html, 'text/html');
+
+  const updatedCart = documentFromHTML.querySelector('.main-cart');
+
+  if (!updatedCart) {
+    console.error('Updated cart section:', html);
+    throw new Error('The .main-cart element was not found in the response.');
+  }
+
+  currentCart.replaceWith(updatedCart);
+}
 
   /**
    * Display accessible status message
@@ -166,12 +169,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   event.preventDefault();
 
-  const updates = Array.from(
-    form.querySelectorAll('input[name="updates[]"]')
-  ).map((input) => {
+  const updates = {};
+
+  form.querySelectorAll('[data-cart-key]').forEach((input) => {
+    const key = input.dataset.cartKey;
     const quantity = Number.parseInt(input.value, 10);
 
-    return Number.isNaN(quantity) ? 0 : Math.max(0, quantity);
+    if (key) {
+      updates[key] = Number.isNaN(quantity)
+        ? 0
+        : Math.max(0, quantity);
+    }
   });
 
   const button = form.querySelector('[name="update"]');
@@ -182,17 +190,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   try {
-    const response = await fetch(
-      `${window.Shopify?.routes?.root || '/'}cart/update.js`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify({ updates })
-      }
-    );
+    const response = await fetch(`${root}cart/update.js`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify({ updates })
+    });
 
     const result = await response.json();
 
@@ -202,15 +207,11 @@ document.addEventListener('DOMContentLoaded', () => {
       );
     }
 
+    await refreshCartSection();
+
     document.dispatchEvent(new CustomEvent('cart:updated', {
       detail: { cart: result }
     }));
-
-    try {
-      await refreshCartSection();
-    } catch (refreshError) {
-      console.error('Cart section refresh error:', refreshError);
-    }
 
   } catch (error) {
     console.error('Cart update error:', error);

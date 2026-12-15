@@ -1,0 +1,103 @@
+{% assign first_collection = section.settings.first_collection %}
+{% assign second_collection = section.settings.second_collection %}
+{% assign shown_handles = '' %}
+{% assign product_count = 0 %}
+
+<section class="main-catalog">
+  <div class="main-catalog__container">
+
+    <h1 class="main-catalog__title">
+      {{ section.settings.heading | escape }}
+    </h1>
+
+    {% if first_collection != blank or second_collection != blank %}
+
+      <div class="main-catalog__grid">
+
+        {% if first_collection != blank %}
+          {% for product in first_collection.products limit: 50 %}
+            {% capture product_marker %}|{{ product.handle }}|{% endcapture %}
+
+            {% unless shown_handles contains product_marker %}
+              {% assign shown_handles = shown_handles | append: product_marker %}
+              {% assign product_count = product_count | plus: 1 %}
+              {% assign is_first = false %}
+
+              {% if product_count == 1 %}
+                {% assign is_first = true %}
+              {% endif %}
+
+              {% render 'product-card',
+                product: product,
+                is_first: is_first
+              %}
+            {% endunless %}
+          {% endfor %}
+        {% endif %}
+
+        {% if second_collection != blank %}
+          {% for product in second_collection.products limit: 50 %}
+            {% capture product_marker %}|{{ product.handle }}|{% endcapture %}
+
+            {% unless shown_handles contains product_marker %}
+              {% assign shown_handles = shown_handles | append: product_marker %}
+              {% assign product_count = product_count | plus: 1 %}
+              {% assign is_first = false %}
+
+              {% if product_count == 1 %}
+                {% assign is_first = true %}
+              {% endif %}
+
+              {% render 'product-card',
+                product: product,
+                is_first: is_first
+              %}
+            {% endunless %}
+          {% endfor %}
+        {% endif %}
+
+      </div>
+
+      {% if product_count == 0 %}
+        <p class="main-catalog__empty">
+          No products found in these collections.
+        </p>
+      {% endif %}
+
+    {% else %}
+      <p class="main-catalog__empty">
+        Please select both collections in the theme editor.
+      </p>
+    {% endif %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main catalog",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Catalog"
+    },
+    {
+      "type": "collection",
+      "id": "first_collection",
+      "label": "First collection"
+    },
+    {
+      "type": "collection",
+      "id": "second_collection",
+      "label": "Second collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Main catalog"
+    }
+  ]
+}
+{% endschema %}

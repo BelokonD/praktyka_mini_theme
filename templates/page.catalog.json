@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-catalog",
+      "settings": {
+        "heading": "Our Catalog"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

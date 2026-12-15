@@ -1,0 +1,59 @@
+<section class="main-catalog">
+  <div class="main-catalog__container">
+
+    <h1 class="main-catalog__title">
+      {{ collection.title | escape }}
+    </h1>
+
+    {% if collection.description != blank %}
+      <div class="main-collection__description">
+        {{ collection.description }}
+      </div>
+    {% endif %}
+
+    {% paginate collection.products by section.settings.products_per_page %}
+
+      {% if collection.products.size > 0 %}
+
+        <div class="main-catalog__grid">
+          {% for product in collection.products %}
+            {% render 'product-card',
+              product: product,
+              is_first: forloop.first
+            %}
+          {% endfor %}
+        </div>
+
+        {% if paginate.pages > 1 %}
+          <div class="main-collection__pagination">
+            {{ paginate | default_pagination }}
+          </div>
+        {% endif %}
+
+      {% else %}
+        <p class="main-catalog__empty">
+          No products found in this collection.
+        </p>
+      {% endif %}
+
+    {% endpaginate %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 4,
+      "max": 48,
+      "step": 4,
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

@@ -30,6 +30,18 @@
         "button_label": "View all products"
       }
     },
+    "featured_collection_WajEQC": {
+      "type": "featured-collection",
+      "name": "Featured collection",
+      "settings": {
+        "heading": "Our accessory selection",
+        "description": "",
+        "collection": "аксесуари",
+        "products_to_show": 4,
+        "show_view_all": true,
+        "button_label": "View all products"
+      }
+    },
     "rich_text": {
       "type": "rich-text",
       "settings": {}
@@ -38,6 +50,7 @@
   "order": [
     "hero",
     "featured_collection",
+    "featured_collection_WajEQC",
     "rich_text"
   ]
 }

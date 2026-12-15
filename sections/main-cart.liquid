@@ -1,0 +1,157 @@
+
+{% comment %}
+  Main cart section
+{% endcomment %}
+
+<section class="main-cart">
+  <div class="container">
+
+    <h1 class="main-cart__title">Your cart</h1>
+
+    {% if cart.item_count > 0 %}
+
+      {% form 'cart', cart, class: 'main-cart__form' %}
+
+        <div class="main-cart__items">
+
+          {% for item in cart.items %}
+            <article class="main-cart__item">
+
+              {% comment %} Product image {% endcomment %}
+              <a href="{{ item.url }}" class="main-cart__media">
+                {% if item.image != blank %}
+                  {{
+                    item.image
+                    | image_url: width: 300
+                    | image_tag:
+                      widths: '120, 200, 300',
+                      sizes: '(min-width: 750px) 150px, 100px',
+                      loading: 'lazy',
+                      alt: item.image.alt | default: item.product.title
+                  }}
+                {% else %}
+                  {{ 'product-1' | placeholder_svg_tag }}
+                {% endif %}
+              </a>
+
+              {% comment %} Product information {% endcomment %}
+              <div class="main-cart__info">
+
+                <h2 class="main-cart__product-title">
+                  <a href="{{ item.url }}">
+                    {{ item.product.title | escape }}
+                  </a>
+                </h2>
+
+                {% unless item.product.has_only_default_variant %}
+                  <p class="main-cart__variant">
+                    {{ item.variant.title | escape }}
+                  </p>
+                {% endunless %}
+
+                <p class="main-cart__price">
+                  {{ item.final_price | money }}
+                </p>
+
+                <label for="Quantity-{{ forloop.index }}">
+                  Quantity
+                </label>
+
+                <input
+                  id="Quantity-{{ forloop.index }}"
+                  class="main-cart__quantity"
+                  type="number"
+                  name="updates[]"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  aria-label="Quantity for {{ item.product.title | escape }}"
+                >
+
+                <a
+                  href="{{ item.url_to_remove }}"
+                  class="main-cart__remove"
+                >
+                  Remove
+                </a>
+
+              </div>
+
+              {% comment %} Line total {% endcomment %}
+              <div class="main-cart__line-total">
+                {{ item.final_line_price | money }}
+              </div>
+
+            </article>
+          {% endfor %}
+
+        </div>
+
+        <div class="main-cart__actions">
+          <button
+            type="submit"
+            name="update"
+            class="main-cart__update"
+          >
+            Update cart
+          </button>
+        </div>
+
+        <div class="main-cart__footer">
+
+          <div class="main-cart__subtotal">
+            <span>Subtotal</span>
+            <strong>{{ cart.total_price | money }}</strong>
+          </div>
+
+          <p class="main-cart__note">
+            Shipping and taxes calculated at checkout.
+          </p>
+
+          <button
+            type="submit"
+            name="checkout"
+            class="main-cart__checkout"
+          >
+            Proceed to checkout
+          </button>
+
+          <a
+            href="{{ routes.all_products_collection_url }}"
+            class="main-cart__continue"
+          >
+            Continue shopping
+          </a>
+
+        </div>
+
+      {% endform %}
+
+    {% else %}
+
+      <div class="main-cart__empty">
+        <p>Your cart is currently empty.</p>
+
+        <a
+          href="{{ routes.all_products_collection_url }}"
+          class="main-cart__continue"
+        >
+          Explore coffee
+        </a>
+      </div>
+
+    {% endif %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main cart",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Main cart"
+    }
+  ]
+}
+{% endschema %}

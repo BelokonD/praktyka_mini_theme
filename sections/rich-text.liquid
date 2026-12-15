@@ -1,0 +1,62 @@
+<section class="rich-text">
+  <div class="rich-text__container">
+
+    {% if section.settings.heading != blank %}
+      <h2 class="rich-text__heading">
+        {{ section.settings.heading | escape }}
+      </h2>
+    {% endif %}
+
+    {% if section.settings.text != blank %}
+      <div class="rich-text__content rte">
+        {{ section.settings.text }}
+      </div>
+    {% endif %}
+
+    {% if section.settings.button_label != blank
+      and section.settings.button_link != blank %}
+      <a
+        href="{{ section.settings.button_link }}"
+        class="rich-text__button"
+      >
+        {{ section.settings.button_label | escape }}
+      </a>
+    {% endif %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rich text",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "About Mini Roast"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Discover specialty coffee and everything you need to enjoy it.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich text"
+    }
+  ]
+}
+{% endschema %}

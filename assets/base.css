@@ -950,3 +950,80 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* Main page */
+
+.main-page {
+  padding: 56px 24px 80px;
+}
+
+.main-page__container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.main-page__title {
+  margin: 0 0 32px;
+  color: #29231f;
+  font-size: clamp(28px, 5vw, 42px);
+}
+
+.main-page__content {
+  color: #514940;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.main-page__content img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media screen and (max-width: 749px) {
+  .main-page {
+    padding: 40px 20px 56px;
+  }
+}
+
+/* Rich text */
+
+.rich-text {
+  padding: 56px 24px;
+  background-color: #f5f0e8;
+}
+
+.rich-text__container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.rich-text__heading {
+  margin: 0 0 20px;
+  color: #29231f;
+  font-size: clamp(24px, 4vw, 36px);
+}
+
+.rich-text__content {
+  color: #514940;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.rich-text__button {
+  display: inline-flex;
+  margin-top: 24px;
+  padding: 12px 28px;
+  background-color: #6f4932;
+  color: #fff;
+  text-decoration: none;
+}
+
+.rich-text__button:hover {
+  background-color: #513522;
+}
+
+.rich-text__button:focus-visible {
+  outline: 3px solid #29231f;
+  outline-offset: 4px;
+}

@@ -1,0 +1,33 @@
+
+<section class="page-404">
+  <div class="page-404__content">
+
+    <p class="page-404__code">404</p>
+
+    <h1 class="page-404__title">
+      Page not found
+    </h1>
+
+    <p class="page-404__description">
+      Sorry, we couldn't find the page you're looking for.
+      It may have been moved or no longer exists.
+    </p>
+
+    <a href="{{ routes.root_url }}" class="page-404__button">
+      Back to homepage
+    </a>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404 page",
+  "settings": [],
+  "presets": [
+    {
+      "name": "404 page"
+    }
+  ]
+}
+{% endschema %}

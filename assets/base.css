@@ -816,3 +816,77 @@ button {
   opacity: 0.5;
   cursor: wait;
 }
+
+
+/* 404 page */
+
+.page-404 {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  text-align: center;
+  background-color: #f5f0e8;
+}
+
+.page-404__content {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.page-404__code {
+  margin: 0 0 12px;
+  color: #98613f;
+  font-size: clamp(64px, 12vw, 120px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.page-404__title {
+  margin: 0 0 20px;
+  color: #29231f;
+  font-size: clamp(28px, 5vw, 42px);
+}
+
+.page-404__description {
+  margin: 0 auto 32px;
+  max-width: 440px;
+  color: #514940;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.page-404__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 28px;
+  background-color: #6f4932;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.page-404__button:hover {
+  background-color: #513522;
+}
+
+.page-404__button:focus-visible {
+  outline: 3px solid #29231f;
+  outline-offset: 4px;
+}
+
+@media screen and (max-width: 749px) {
+  .page-404 {
+    min-height: 50vh;
+    padding: 56px 20px;
+  }
+
+  .page-404__description {
+    font-size: 15px;
+  }
+}

@@ -790,3 +790,13 @@ button {
     grid-column: auto;
   }
 }
+
+.cart-status {
+  margin: 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cart-status:empty {
+  display: none;
+}
